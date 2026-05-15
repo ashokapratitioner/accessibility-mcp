@@ -1,0 +1,82 @@
+{
+  "name": "accessibility-mcp",
+  "version": "2.1.7",
+  "description": "MCP server with advanced gap detection for sophisticated accessibility issues missed by basic scanners",
+  "main": "build/index.js",
+  "module": "build/index.js",
+  "types": "build/index.d.ts",
+  "type": "module",
+  "private": false,
+  "author": "Ashok Gupta",
+  "license": "ISC",
+  "bin": {
+    "accessibility-mcp": "build/index.js"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "scripts": {
+    "prebuild": "rimraf build",
+    "build": "cross-env NODE_ENV=production tsc",
+    "prepare": "npm run build",
+    "start": "node build/index.js",
+    "dev": "tsc --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "accessibility",
+    "model-context-protocol",
+    "code-analysis",
+    "linting",
+    "typescript",
+    "cursor",
+    "copilot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashokapratitioner/accessibility-mcp.git"
+  },
+  "files": [
+    "build/**/*",
+    "rules.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "zod": "^3.25.76",
+    "cli-table3": "^0.6.4",
+    "boxen": "^7.1.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "accessibility-insights-scan": "^3.2.0",
+    "lighthouse": "^12.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "typescript": "^5.9.2",
+    "rimraf": "^5.0.5",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.0",
+    "eslint-plugin-jsx-a11y": "^6.8.0",
+    "@typescript-eslint/parser": "^6.21.0",
+    "@types/eslint": "^8.56.2"
+  },
+  "eslintConfig": {
+    "extends": [
+      "@typescript-eslint/recommended"
+    ]
+  }
+}
